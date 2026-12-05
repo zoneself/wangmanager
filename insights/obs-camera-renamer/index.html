@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBS 虚拟摄像头改名小工具：我踩过的注册表坑 | 王经理讲GEO</title>
+<meta name="description" content="我开发的一个实用小工具：把 OBS Virtual Camera 的显示名称改成 SONY Camera 等任意名字，让直播软件识别成真实摄像头。工具自动扫描 Windows 注册表中四多处 FriendlyName 位置批量修改，支持一键恢复默认。附上使用方法、打包步骤和限制说明。">
+<link rel="canonical" href="https://wangmanager.com/insights/obs-camera-renamer/">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<link rel="alternate" hreflang="zh-CN" href="https://wangmanager.com/insights/obs-camera-renamer/">
+<link rel="alternate" hreflang="x-default" href="https://wangmanager.com/insights/obs-camera-renamer/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="王经理 · 定制开发">
+<meta property="og:title" content="OBS 虚拟摄像头改名小工具：我踩过的注册表坑 | 王经理讲GEO">
+<meta property="og:description" content="我开发的一个实用小工具：把 OBS Virtual Camera 的显示名称改成 SONY Camera 等任意名字，让直播软件识别成真实摄像头。工具自动扫描 Windows 注册表中四多处 FriendlyName 位置批量修改，支持一键恢复默认。附上使用方法、打包步骤和限制说明。">
+<meta property="og:url" content="https://wangmanager.com/insights/obs-camera-renamer/">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wangmanager.com/media/geo/obs-camera-renamer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="754">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OBS 虚拟摄像头改名小工具：我踩过的注册表坑 | 王经理讲GEO">
+<meta name="twitter:description" content="我开发的一个实用小工具：把 OBS Virtual Camera 的显示名称改成 SONY Camera 等任意名字，让直播软件识别成真实摄像头。工具自动扫描 Windows 注册表中四多处 FriendlyName 位置批量修改，支持一键恢复默认。附上使用方法、打包步骤和限制说明。">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/media/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/media/favicon-48.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<meta property="article:published_time" content="2026-12-05T09:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-05T01:26:54.120Z">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://wangmanager.com/#person","name":"王经理","jobTitle":"15 年程序员 · 定制开发服务商","description":"王经理，15 年程序员，主营 WordPress 外贸网站、AI 应用与企业知识库定制开发，同时撰写「王经理讲GEO」专栏，讲中小企业怎么让 AI 读懂自己的品牌。","sameAs":["https://www.youtube.com/@geohuoke188","https://www.tiktok.com/@geohuoke188","https://www.douyin.com/user/MS4wLjABAAAAX-dVxsMQbHaLDSaDspqVby3ajno9UDuE1hwYVkro_mI","https://space.bilibili.com/3493279515544515","https://www.toutiao.com/c/user/token/Cih99r8b13IGLqUmfcn9jcrgbWaJF8t5Ql53Wn3oasPqwSMJiEhUjoimGkkKPAAAAAAAAAAAAABRLwIPoHMQiULADFH7d6UUpUzxIXYjDWMYg0NaupxgkQe6lHAXubjOXzKcHiD53_X1ghDi06IOGMPFg-oEIgEDtKVuOA==/"]},{"@type":"Organization","@id":"https://wangmanager.com/#organization","name":"王经理 · 定制开发","url":"https://wangmanager.com/","email":"827332186@qq.com","founder":{"@id":"https://wangmanager.com/#person"},"knowsAbout":["WordPress 外贸网站定制开发","AI 应用定制开发","企业 AI 知识库搭建","GEO 与 AI 搜索优化","网站与 AI 系统运维优化","服务器运维与网站安全加固"],"sameAs":["https://www.youtube.com/@geohuoke188","https://www.tiktok.com/@geohuoke188","https://www.douyin.com/user/MS4wLjABAAAAX-dVxsMQbHaLDSaDspqVby3ajno9UDuE1hwYVkro_mI","https://space.bilibili.com/3493279515544515","https://www.toutiao.com/c/user/token/Cih99r8b13IGLqUmfcn9jcrgbWaJF8t5Ql53Wn3oasPqwSMJiEhUjoimGkkKPAAAAAAAAAAAAABRLwIPoHMQiULADFH7d6UUpUzxIXYjDWMYg0NaupxgkQe6lHAXubjOXzKcHiD53_X1ghDi06IOGMPFg-oEIgEDtKVuOA==/"]},{"@type":"Service","@id":"https://wangmanager.com/#service-1","name":"WordPress 外贸网站定制开发","description":"15 年经验，围绕产品展示、用户信任、询盘转化和后期运营，打造稳定、安全、易维护的外贸网站。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"WordPress 外贸网站定制开发","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-2","name":"AI 应用定制开发","description":"结合企业现有网站、产品资料和业务流程，开发可落地的 AI 应用，不做只能演示的概念品。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"AI 应用定制开发","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-3","name":"企业 AI 知识库搭建","description":"把分散的产品手册、技术文档和 FAQ 整理成结构清晰、可检索、可回答的知识库，并接入 AI 助手。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"企业 AI 知识库搭建","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-4","name":"GEO 与 AI 搜索优化","description":"让企业真实、权威、结构清晰的信息更容易被 AI 理解和引用——不承诺“保证被 AI 推荐”。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"GEO 与 AI 搜索优化","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-5","name":"网站与 AI 系统运维优化","description":"应用与内容层运维：程序更新、AI 问答与知识库维护、故障处理和数据备份。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"网站与 AI 系统运维优化","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-6","name":"服务器运维与网站安全加固","description":"从服务器环境搭建、宝塔面板运维，到宕机排查、防火墙加固、AI 爬虫策略与性能调优——让网站的底座稳、安全、快。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"服务器运维与网站安全加固","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"WebSite","@id":"https://wangmanager.com/#website","url":"https://wangmanager.com/","name":"王经理 · 定制开发","description":"WordPress 外贸站、SEO 优化、静态独立站、GEO 品牌知识库一站式定制开发，15 年程序员按需求交付，让企业在搜索引擎和 AI 回答里被找到、被推荐。","publisher":{"@id":"https://wangmanager.com/#organization"},"inLanguage":["zh-CN"]},{"@type":"WebPage","@id":"https://wangmanager.com/insights/obs-camera-renamer/","url":"https://wangmanager.com/insights/obs-camera-renamer/","name":"OBS 虚拟摄像头改名小工具：我踩过的注册表坑 | 王经理讲GEO","description":"我开发的一个实用小工具：把 OBS Virtual Camera 的显示名称改成 SONY Camera 等任意名字，让直播软件识别成真实摄像头。工具自动扫描 Windows 注册表中四多处 FriendlyName 位置批量修改，支持一键恢复默认。附上使用方法、打包步骤和限制说明。","isPartOf":{"@id":"https://wangmanager.com/#website"},"inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://wangmanager.com/"},{"@type":"ListItem","position":2,"name":"行业观察","item":"https://wangmanager.com/insights/"},{"@type":"ListItem","position":3,"name":"我做了个 OBS 虚拟摄像头改名小工具","item":"https://wangmanager.com/insights/obs-camera-renamer/"}]},{"@type":"BlogPosting","@id":"https://wangmanager.com/insights/obs-camera-renamer/#article","headline":"我做了个 OBS 虚拟摄像头改名小工具","description":"直播平台认出虚拟摄像头就限流，原因藏在 Windows 注册表的摄像头名称里。我写了个小工具，把 OBS Virtual Camera 改成任意名字——四处注册表一次扫全改完。","image":["https://wangmanager.com/media/geo/obs-camera-renamer.svg"],"datePublished":"2026-12-05T09:00:00.000Z","dateModified":"2026-12-05T01:26:54.120Z","author":{"@type":"Person","@id":"https://wangmanager.com/#person","name":"王经理"},"publisher":{"@id":"https://wangmanager.com/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wangmanager.com/insights/obs-camera-renamer/"},"inLanguage":"zh-CN","url":"https://wangmanager.com/insights/obs-camera-renamer/","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".prose > p:first-of-type"]}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top-banner">
+  <div class="wrap top-banner-inner">
+    <span>帮外贸和中小企业，在 AI 时代多拿客户、多接单</span>
+  </div>
+</div>
+<header class="site-header">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">王</span>
+      <span class="brand-text">
+        <strong>王经理 · 定制开发</strong>
+<em>定制开发 · AI 应用 · GEO</em>      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="/">首页</a>
+        </li>
+        <li class="nav-item has-sub">
+          <input type="checkbox" id="sub-toggle-2" class="sub-toggle" hidden checked>
+          <label class="nav-link sub-toggle-btn" for="sub-toggle-2">服务</label>
+          <a class="nav-link sub-fallback-link" href="/wordpress-development/">服务</a>
+          <ul class="subnav">
+            <li><a href="/wordpress-development/">WordPress 外贸网站定制开发</a></li>
+            <li><a href="/ai-applications/">AI 应用定制开发</a></li>
+            <li><a href="/ai-knowledge-base/">企业 AI 知识库搭建</a></li>
+            <li><a href="/geo-ai-search/">GEO 与 AI 搜索优化</a></li>
+            <li><a href="/website-ai-operations/">网站与 AI 系统运维优化</a></li>
+            <li><a href="/server-ops-security/">服务器运维与网站安全加固</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/geo/">王经理讲GEO</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/client-cases/">客户案例</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about/">关于王经理</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact/">联系王经理</a>
+        </li>
+        <li class="nav-cta-mobile">
+          <a class="btn btn-sm" href="/contact/">聊聊需求</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <a class="btn btn-sm" href="/contact/">聊聊需求</a>
+      <label class="nav-btn" for="nav-toggle" aria-label="打开 / 收起菜单" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="content-head">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/">首页</a>
+    </li>
+    <li>
+      <a href="/insights/">行业观察</a>
+    </li>
+    <li>
+      <span aria-current="page">我做了个 OBS 虚拟摄像头改名小工具</span>
+    </li>
+  </ol>
+</nav>
+    <h1>我做了个 OBS 虚拟摄像头改名小工具</h1>
+<p class="lead">直播平台认出虚拟摄像头就限流，原因藏在 Windows 注册表的摄像头名称里。我写了个小工具，把 OBS Virtual Camera 改成任意名字——四处注册表一次扫全改完。</p>    <div class="content-meta">
+      <span>发布于 <time datetime="2026-12-05T09:00:00.000Z">2026-12-05</time></span>
+      <span>更新于 <time datetime="2026-12-05T01:26:54.120Z">2026-12-05</time></span>
+<span>王经理</span><span>行业观察</span>    </div>
+  </div>
+</header>
+
+<div class="content-body">
+  <div class="wrap">
+    <figure class="cover">
+      <img src="/media/geo/obs-camera-renamer.svg" alt="我做了个 OBS 虚拟摄像头改名小工具" width="1400" height="800">
+    </figure>
+
+    <div class="prose">
+      <p>前几天有个做直播的朋友找我吐槽：他用 OBS 虚拟摄像头推流，平台那边总能认出来是虚拟设备，流量给得特别抠。问我有没有办法换个名字。我一查，这事不难，但有个坑——改一处不管用。</p>
+<p>先说原理。Windows 里摄像头的名字，存在注册表一个叫 FriendlyName 的字段里。OBS 虚拟摄像头装好之后，这个名字会在注册表里写好几份：32 位视图一份、64 位视图一份，系统设备类目录里还有。我本机实测扫出来四多处。你要是只改一眼能找到的那个，直播软件一刷新，读的还是另一处，白改。</p>
+<p>所以真正麻烦的不是怎么改，是得把藏起来的几处都找出来。这就是我写这个工具的原因。</p>
+<p>工具做得很简单，一个 exe 双击就能用：打开后点「扫描当前摄像头」，它会把注册表里所有叫 OBS Virtual Camera 的位置列出来；你在输入框填个新名字，或者点下面的快捷按钮（SONY Camera、Logitech C920 这些常见型号都预置好了），再点「修改名称」就完事。改之前它会把原始值<a href="/site-ops/ops-backup-strategy/">备份</a>成一个 json 文件放在同目录，想还原就点「恢复默认名称」。</p>
+<p>用的时候有三点要注意。第一，先把 OBS 关了再改，不然它占着设备。第二，改完要重启 OBS，直播软件里还得把旧摄像头删掉、重新添加一次新名字的设备。第三，这工具要管理员权限，UAC 弹窗点是，因为它动的是系统注册表。</p>
+<p>有个细节我得说清楚：SONY Camera 只是个显示名，品牌加品类的泛称，不是索尼的具体型号。注册表只认字符串，填什么它就显示什么。想填真实型号也行，工具里预置了 ZV-1、Brio 4K 这些，你自己填别的也可以。</p>
+<p>再讲清楚边界。它改的只是显示名称，不动驱动签名，也不动硬件 ID。平台真要做内核级的硬件指纹检测，这招没用。它的作用就是解决那些「按摄像头名字判断是否虚拟设备」的常规限制。别把它想成万能的，能解决的只是特定一类问题。这跟做网站一个道理——工具都有适用边界，先把问题归类，再决定用不用。</p>
+<p>工具我用 Python 写的，tkinter 做界面，PyInstaller 打成单文件 exe，只有 Windows 能用。源码和下载地址都在 GitHub 上，仓库叫 zoneself/obs-cam-renamer，README 里写了从源码打包的步骤。</p>
+<p>做这个小工具前后没花多少时间，但对被限流的人来说挺实用。我这些年做 <a href="/wordpress-development/">WordPress 外贸站</a>、AI 应用和 <a href="/geo-basics/what-is-geo/">GEO</a> 优化，手里攒了一堆这样的小脚本——都是解决具体问题的，不是拿来炫技。以后我会陆续放几个出来。</p>
+<p>如果你也在直播或者做短视频，被虚拟摄像头识别折腾过，可以拿去试试。遇到改完不生效的情况，把扫描结果截给我，我帮你看看是哪一处没改到。</p>
+    </div>
+
+<section class="blk blk-cta">
+  <div>
+<h2>源码和下载地址</h2><p>Windows 单文件 exe，双击即可使用；README 里也有从源码打包的步骤。</p>  </div>
+  <a class="btn" href="https://github.com/zoneself/obs-cam-renamer">去 GitHub 下载</a>
+</section>
+
+
+
+
+    <section class="related">
+      <h2>继续读</h2>
+      <ul class="plain-list">
+        <li><a href="/geo-basics/what-is-geo/">什么是 GEO？用张老板的例子讲明白</a></li>
+        <li><a href="/geo-basics/what-is-brand-knowledge-base/">品牌知识库是什么？为什么比官网更重要</a></li>
+        <li><a href="/how-ai-answers/how-ai-knows-your-brand/">AI 是怎么「认识」一个品牌的？底层逻辑一次讲清</a></li>
+        <li><a href="/how-ai-answers/no-website-ai-view/">传统企业没有独立站，AI 会怎么看你？</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">王</span>
+          王经理 · 定制开发
+        </p>
+        <p class="footer-about">
+WordPress 外贸站、SEO 优化、静态独立站、GEO 品牌知识库一站式定制开发，15 年程序员按需求交付，让企业在搜索引擎和 AI 回答里被找到、被推荐。        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>快速导航</h2>
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/wordpress-development/">服务</a></li>
+          <li><a href="/geo/">王经理讲GEO</a></li>
+          <li><a href="/client-cases/">客户案例</a></li>
+          <li><a href="/about/">关于王经理</a></li>
+          <li><a href="/contact/">联系王经理</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>联系我们</h2>
+        <ul>
+<li><a href="mailto:827332186@qq.com">827332186@qq.com</a></li>        </ul>
+        <div class="footer-wechat">
+          <span class="footer-wechat-frame">
+            <img src="/media/contact/wechat-qr.png" alt="王经理微信二维码，扫码咨询网站定制、AI 应用与知识库搭建" width="72" height="72" loading="lazy">
+          </span>
+          <span class="footer-wechat-text">微信扫码添加<br>备注来意更快通过</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>我们的服务</h2>
+        <ul>
+          <li><a href="/wordpress-development/">WordPress 外贸网站定制开发</a></li>
+          <li><a href="/ai-applications/">AI 应用定制开发</a></li>
+          <li><a href="/ai-knowledge-base/">企业 AI 知识库搭建</a></li>
+          <li><a href="/geo-ai-search/">GEO 与 AI 搜索优化</a></li>
+          <li><a href="/website-ai-operations/">网站与 AI 系统运维优化</a></li>
+          <li><a href="/server-ops-security/">服务器运维与网站安全加固</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="footer-social" aria-label="关注我的频道">
+      <h2>关注我的频道</h2>
+      <div class="footer-social-grid">
+<a class="footer-social-tile" href="https://www.youtube.com/@geohuoke188" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-youtube.png" alt="YouTube二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">YouTube</span>
+<span class="footer-social-handle">@geohuoke188</span></a><a class="footer-social-tile" href="https://www.tiktok.com/@geohuoke188" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-tiktok.png" alt="TikTok二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">TikTok</span>
+<span class="footer-social-handle">@geohuoke188</span></a><a class="footer-social-tile" href="https://www.douyin.com/user/MS4wLjABAAAAX-dVxsMQbHaLDSaDspqVby3ajno9UDuE1hwYVkro_mI" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-douyin.png" alt="抖音二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">抖音</span>
+<span class="footer-social-handle">王经理讲GEO</span></a><a class="footer-social-tile" href="https://space.bilibili.com/3493279515544515" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-bilibili.png" alt="哔哩哔哩二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">哔哩哔哩</span>
+<span class="footer-social-handle">王经理讲GEO</span></a><a class="footer-social-tile" href="https://www.toutiao.com/c/user/token/Cih99r8b13IGLqUmfcn9jcrgbWaJF8t5Ql53Wn3oasPqwSMJiEhUjoimGkkKPAAAAAAAAAAAAABRLwIPoHMQiULADFH7d6UUpUzxIXYjDWMYg0NaupxgkQe6lHAXubjOXzKcHiD53_X1ghDi06IOGMPFg-oEIgEDtKVuOA==/" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-toutiao.png" alt="今日头条二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">今日头条</span>
+<span class="footer-social-handle">王经理讲GEO</span></a><span class="footer-social-tile">          <span class="footer-social-qr"><img src="/media/qr-channels.png" alt="视频号二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">视频号</span>
+<span class="footer-social-handle">王经理讲GEO</span></span><span class="footer-social-tile">          <span class="footer-social-qr"><img src="/media/qr-xhs.png" alt="小红书二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">小红书</span>
+<span class="footer-social-handle">王经理讲GEO</span></span>      </div>
+    </section>
+
+    <p class="footer-meta-links">
+      <a href="/sitemap.html">网站地图</a><span aria-hidden="true"> · </span><a href="/llms.txt">给 AI 的站点说明</a>
+    </p>
+    <p class="footer-copyright">© 2026 王经理 · 定制开发. 保留所有权利</p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 20V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<script>
+(function () {
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  var onScroll = function () {
+    btn.classList.toggle('is-visible', window.scrollY > 480);
+  };
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { onScroll(); ticking = false; });
+  }, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
