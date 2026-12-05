@@ -705,5 +705,12 @@
       <pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate>
       <description>我开发的一个实用 Skill：把口播文案自动变成 1080×1920 短视频，配音、逐句字幕、代码渲染场景、自动封面、混音全流程 20~30 分钟。附读音定稿、风格选择、抖音安全区等实战细节、GitHub 地址与已知限制。</description>
     </item>
+    <item>
+      <title>密码还是 admin123456？我写了个不联网的随机账号生成器</title>
+      <link>https://wangmanager.com/server-security/random-credential-generator/</link>
+      <guid>https://wangmanager.com/server-security/random-credential-generator/</guid>
+      <pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate>
+      <description>我开发的一个实用小工具：Python + tkinter 单文件 exe，本地离线生成随机用户名和密码，用 secrets 加密学随机数，可排除易混淆字符、勾选字符类型至少各出现一次。附使用方法、设计细节和 GitHub 地址。</description>
+    </item>
   </channel>
 </rss>

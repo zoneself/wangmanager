@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离线随机账号密码生成器：我写的一个小工具 | 王经理讲GEO</title>
+<meta name="description" content="我开发的一个实用小工具：Python + tkinter 单文件 exe，本地离线生成随机用户名和密码，用 secrets 加密学随机数，可排除易混淆字符、勾选字符类型至少各出现一次。附使用方法、设计细节和 GitHub 地址。">
+<link rel="canonical" href="https://wangmanager.com/server-security/random-credential-generator/">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<link rel="alternate" hreflang="zh-CN" href="https://wangmanager.com/server-security/random-credential-generator/">
+<link rel="alternate" hreflang="x-default" href="https://wangmanager.com/server-security/random-credential-generator/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="王经理 · 定制开发">
+<meta property="og:title" content="离线随机账号密码生成器：我写的一个小工具 | 王经理讲GEO">
+<meta property="og:description" content="我开发的一个实用小工具：Python + tkinter 单文件 exe，本地离线生成随机用户名和密码，用 secrets 加密学随机数，可排除易混淆字符、勾选字符类型至少各出现一次。附使用方法、设计细节和 GitHub 地址。">
+<meta property="og:url" content="https://wangmanager.com/server-security/random-credential-generator/">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wangmanager.com/media/geo/random-credential-generator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="754">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="离线随机账号密码生成器：我写的一个小工具 | 王经理讲GEO">
+<meta name="twitter:description" content="我开发的一个实用小工具：Python + tkinter 单文件 exe，本地离线生成随机用户名和密码，用 secrets 加密学随机数，可排除易混淆字符、勾选字符类型至少各出现一次。附使用方法、设计细节和 GitHub 地址。">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/media/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/media/favicon-48.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<meta property="article:published_time" content="2026-12-05T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-05T02:31:16.142Z">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://wangmanager.com/#person","name":"王经理","jobTitle":"15 年程序员 · 定制开发服务商","description":"王经理，15 年程序员，主营 WordPress 外贸网站、AI 应用与企业知识库定制开发，同时撰写「王经理讲GEO」专栏，讲中小企业怎么让 AI 读懂自己的品牌。","sameAs":["https://www.youtube.com/@geohuoke188","https://www.tiktok.com/@geohuoke188","https://www.douyin.com/user/MS4wLjABAAAAX-dVxsMQbHaLDSaDspqVby3ajno9UDuE1hwYVkro_mI","https://space.bilibili.com/3493279515544515","https://www.toutiao.com/c/user/token/Cih99r8b13IGLqUmfcn9jcrgbWaJF8t5Ql53Wn3oasPqwSMJiEhUjoimGkkKPAAAAAAAAAAAAABRLwIPoHMQiULADFH7d6UUpUzxIXYjDWMYg0NaupxgkQe6lHAXubjOXzKcHiD53_X1ghDi06IOGMPFg-oEIgEDtKVuOA==/"]},{"@type":"Organization","@id":"https://wangmanager.com/#organization","name":"王经理 · 定制开发","url":"https://wangmanager.com/","email":"827332186@qq.com","founder":{"@id":"https://wangmanager.com/#person"},"knowsAbout":["WordPress 外贸网站定制开发","AI 应用定制开发","企业 AI 知识库搭建","GEO 与 AI 搜索优化","网站与 AI 系统运维优化","服务器运维与网站安全加固"],"sameAs":["https://www.youtube.com/@geohuoke188","https://www.tiktok.com/@geohuoke188","https://www.douyin.com/user/MS4wLjABAAAAX-dVxsMQbHaLDSaDspqVby3ajno9UDuE1hwYVkro_mI","https://space.bilibili.com/3493279515544515","https://www.toutiao.com/c/user/token/Cih99r8b13IGLqUmfcn9jcrgbWaJF8t5Ql53Wn3oasPqwSMJiEhUjoimGkkKPAAAAAAAAAAAAABRLwIPoHMQiULADFH7d6UUpUzxIXYjDWMYg0NaupxgkQe6lHAXubjOXzKcHiD53_X1ghDi06IOGMPFg-oEIgEDtKVuOA==/"]},{"@type":"Service","@id":"https://wangmanager.com/#service-1","name":"WordPress 外贸网站定制开发","description":"15 年经验，围绕产品展示、用户信任、询盘转化和后期运营，打造稳定、安全、易维护的外贸网站。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"WordPress 外贸网站定制开发","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-2","name":"AI 应用定制开发","description":"结合企业现有网站、产品资料和业务流程，开发可落地的 AI 应用，不做只能演示的概念品。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"AI 应用定制开发","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-3","name":"企业 AI 知识库搭建","description":"把分散的产品手册、技术文档和 FAQ 整理成结构清晰、可检索、可回答的知识库，并接入 AI 助手。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"企业 AI 知识库搭建","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-4","name":"GEO 与 AI 搜索优化","description":"让企业真实、权威、结构清晰的信息更容易被 AI 理解和引用——不承诺“保证被 AI 推荐”。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"GEO 与 AI 搜索优化","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-5","name":"网站与 AI 系统运维优化","description":"应用与内容层运维：程序更新、AI 问答与知识库维护、故障处理和数据备份。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"网站与 AI 系统运维优化","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"Service","@id":"https://wangmanager.com/#service-6","name":"服务器运维与网站安全加固","description":"从服务器环境搭建、宝塔面板运维，到宕机排查、防火墙加固、AI 爬虫策略与性能调优——让网站的底座稳、安全、快。","provider":{"@id":"https://wangmanager.com/#organization"},"serviceType":"服务器运维与网站安全加固","areaServed":"CN","audience":"中小企业、外贸企业"},{"@type":"WebSite","@id":"https://wangmanager.com/#website","url":"https://wangmanager.com/","name":"王经理 · 定制开发","description":"WordPress 外贸站、SEO 优化、静态独立站、GEO 品牌知识库一站式定制开发，15 年程序员按需求交付，让企业在搜索引擎和 AI 回答里被找到、被推荐。","publisher":{"@id":"https://wangmanager.com/#organization"},"inLanguage":["zh-CN"]},{"@type":"WebPage","@id":"https://wangmanager.com/server-security/random-credential-generator/","url":"https://wangmanager.com/server-security/random-credential-generator/","name":"离线随机账号密码生成器：我写的一个小工具 | 王经理讲GEO","description":"我开发的一个实用小工具：Python + tkinter 单文件 exe，本地离线生成随机用户名和密码，用 secrets 加密学随机数，可排除易混淆字符、勾选字符类型至少各出现一次。附使用方法、设计细节和 GitHub 地址。","isPartOf":{"@id":"https://wangmanager.com/#website"},"inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://wangmanager.com/"},{"@type":"ListItem","position":2,"name":"服务器与安全","item":"https://wangmanager.com/server-security/"},{"@type":"ListItem","position":3,"name":"密码还是 admin123456？我写了个不联网的随机账号生成器","item":"https://wangmanager.com/server-security/random-credential-generator/"}]},{"@type":"BlogPosting","@id":"https://wangmanager.com/server-security/random-credential-generator/#article","headline":"密码还是 admin123456？我写了个不联网的随机账号生成器","description":"客户服务器被扫，弱口令是入口。在线密码生成器我又不敢用——生成记录留在别人服务器上。索性写了个本地 exe，离线生成随机账号和密码。","image":["https://wangmanager.com/media/geo/random-credential-generator.svg"],"datePublished":"2026-12-05T11:00:00.000Z","dateModified":"2026-12-05T02:31:16.142Z","author":{"@type":"Person","@id":"https://wangmanager.com/#person","name":"王经理"},"publisher":{"@id":"https://wangmanager.com/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wangmanager.com/server-security/random-credential-generator/"},"inLanguage":"zh-CN","url":"https://wangmanager.com/server-security/random-credential-generator/","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".prose > p:first-of-type"]}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top-banner">
+  <div class="wrap top-banner-inner">
+    <span>帮外贸和中小企业，在 AI 时代多拿客户、多接单</span>
+  </div>
+</div>
+<header class="site-header">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">王</span>
+      <span class="brand-text">
+        <strong>王经理 · 定制开发</strong>
+<em>定制开发 · AI 应用 · GEO</em>      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" href="/">首页</a>
+        </li>
+        <li class="nav-item has-sub">
+          <input type="checkbox" id="sub-toggle-2" class="sub-toggle" hidden checked>
+          <label class="nav-link sub-toggle-btn" for="sub-toggle-2">服务</label>
+          <a class="nav-link sub-fallback-link" href="/wordpress-development/">服务</a>
+          <ul class="subnav">
+            <li><a href="/wordpress-development/">WordPress 外贸网站定制开发</a></li>
+            <li><a href="/ai-applications/">AI 应用定制开发</a></li>
+            <li><a href="/ai-knowledge-base/">企业 AI 知识库搭建</a></li>
+            <li><a href="/geo-ai-search/">GEO 与 AI 搜索优化</a></li>
+            <li><a href="/website-ai-operations/">网站与 AI 系统运维优化</a></li>
+            <li><a href="/server-ops-security/">服务器运维与网站安全加固</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/geo/">王经理讲GEO</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/client-cases/">客户案例</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about/">关于王经理</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact/">联系王经理</a>
+        </li>
+        <li class="nav-cta-mobile">
+          <a class="btn btn-sm" href="/contact/">聊聊需求</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <a class="btn btn-sm" href="/contact/">聊聊需求</a>
+      <label class="nav-btn" for="nav-toggle" aria-label="打开 / 收起菜单" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="content-head">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/">首页</a>
+    </li>
+    <li>
+      <a href="/server-security/">服务器与安全</a>
+    </li>
+    <li>
+      <span aria-current="page">密码还是 admin123456？我写了个不联网的随机账号生成器</span>
+    </li>
+  </ol>
+</nav>
+    <h1>密码还是 admin123456？我写了个不联网的随机账号生成器</h1>
+<p class="lead">客户服务器被扫，弱口令是入口。在线密码生成器我又不敢用——生成记录留在别人服务器上。索性写了个本地 exe，离线生成随机账号和密码。</p>    <div class="content-meta">
+      <span>发布于 <time datetime="2026-12-05T11:00:00.000Z">2026-12-05</time></span>
+      <span>更新于 <time datetime="2026-12-05T02:31:16.142Z">2026-12-05</time></span>
+<span>王经理</span><span>服务器与安全</span>    </div>
+  </div>
+</header>
+
+<div class="content-body">
+  <div class="wrap">
+    <figure class="cover">
+      <img src="/media/geo/random-credential-generator.svg" alt="密码还是 admin123456？我写了个不联网的随机账号生成器" width="1400" height="800">
+    </figure>
+
+    <div class="prose">
+      <p>上个月帮一个客户看服务器，SSH 一晚上几千次失败登录，翻来覆去试的都是那几个弱口令。我让他改密码，他反问了一句：「那我新密码设成什么？」——这问题其实挺实在的。人脑想出来的密码，基本都有规律：生日加姓名缩写、键盘上顺手划一串、admin 后面跟个 123456。攻击者拿字典跑这些，比你想的快得多。</p>
+<p>有人会说，用在线密码生成器啊。我一般不推荐。你把生成规则、甚至生成结果交给一个陌生网站，等于多一个知道你密码规律的地方；那网站本身被挂了、或者偷偷记日志，你都不知道。密码这种东西，最好从生成那一刻起就只在你自己的机器上。</p>
+<p>所以我写了个小工具：随机生成用户名和密码，Python 加 tkinter 做的，打包成单文件 exe，双击就能用，不联网、不用装 Python。打开界面默认已经生成好一组，你可以勾选要用哪类字符——小写字母、大写字母、数字、特殊符号，长度分别调，用户名默认 12 位、密码默认 30 位，最长支持 128 位。</p>
+<p>几个细节我是故意这么做的。</p>
+<p>一是用 secrets 而不是 random。Python 的 random 是伪随机，种子被推出来就能预测后面所有结果；secrets 走系统熵源，是加密学安全的随机数。生成密码这件事上，这个区别是本质的。</p>
+<p>二是「排除易混淆字符」开关。勾上之后自动剔掉 0、O、1、l、I 这五个——你把密码抄到纸质记录、或者念给别人听的时候，这几个字符最容易搞混。有时候好看比理论长度更重要。</p>
+<p>三是每类字符至少出现一次。你勾了数字却生成出一个纯字母结果，那勾选就成了摆设。我在生成逻辑里保证每种被选中的类型都至少来一个，剩下的再随机填充。</p>
+<p>四是特殊符号集合我做了裁剪：!@#$%^&amp;*()-_=+[]{};:,.&lt;&gt;?~，没有引号、反斜杠和空格。这些字符在网页表单里粘贴时容易出错，尤其是反斜杠，碰到转义就变样。工具是拿来用的，不是拿来炫技的。</p>
+<p>生成规则会自动保存，存在 %APPDATA%\RandomCredentialGenerator\config.json，下次打开沿用上次的设置；想恢复默认就把这个文件删掉。复制结果后状态栏会提示，复制完尽快粘贴到安全的地方。</p>
+<p>再说清楚边界。这个工具只负责「生成」，不负责「保管」——它不会帮你记住生成的密码，也不做同步。生成完请存到密码管理器或者你自己的安全记录里，别贴在聊天窗口、别发邮件给自己。它也不能替代 SSH 密钥登录：密钥登录仍然比任何强密码都稳，工具只是帮你把「不得不用密码」的场合做好一点。服务器该关的<a href="/server-security/server-ssh-key/">密码登录</a>还是关掉，该配的密钥还是配上。</p>
+<p>单文件 exe 在 GitHub 仓库 zoneself/random-credential-generator 的 dist 目录里，main.py 是源码，README 写了从源码运行和自行打包的步骤。仓库目前还没放 LICENSE，你要拿去用之前，最好先跟我确认一下授权方式。</p>
+<p>做站这些年我发现，安全问题大多不是技术多高深，而是「admin123456」这种一眼能猜到的东西没人管。工具很小，但能把这个口子堵上一点，就值了。</p>
+    </div>
+
+<section class="blk blk-cta">
+  <div>
+<h2>源码和下载地址</h2><p>Windows 单文件 exe，双击即用；README 含源码运行与自行打包步骤。仓库暂未放 LICENSE，使用前请先确认授权。</p>  </div>
+  <a class="btn" href="https://github.com/zoneself/random-credential-generator">去 GitHub 查看</a>
+</section>
+
+
+
+
+    <section class="related">
+      <h2>继续读</h2>
+      <ul class="plain-list">
+        <li><a href="/geo-basics/what-is-geo/">什么是 GEO？用张老板的例子讲明白</a></li>
+        <li><a href="/geo-basics/what-is-brand-knowledge-base/">品牌知识库是什么？为什么比官网更重要</a></li>
+        <li><a href="/how-ai-answers/how-ai-knows-your-brand/">AI 是怎么「认识」一个品牌的？底层逻辑一次讲清</a></li>
+        <li><a href="/how-ai-answers/no-website-ai-view/">传统企业没有独立站，AI 会怎么看你？</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">王</span>
+          王经理 · 定制开发
+        </p>
+        <p class="footer-about">
+WordPress 外贸站、SEO 优化、静态独立站、GEO 品牌知识库一站式定制开发，15 年程序员按需求交付，让企业在搜索引擎和 AI 回答里被找到、被推荐。        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>快速导航</h2>
+        <ul>
+          <li><a href="/">首页</a></li>
+          <li><a href="/wordpress-development/">服务</a></li>
+          <li><a href="/geo/">王经理讲GEO</a></li>
+          <li><a href="/client-cases/">客户案例</a></li>
+          <li><a href="/about/">关于王经理</a></li>
+          <li><a href="/contact/">联系王经理</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>联系我们</h2>
+        <ul>
+<li><a href="mailto:827332186@qq.com">827332186@qq.com</a></li>        </ul>
+        <div class="footer-wechat">
+          <span class="footer-wechat-frame">
+            <img src="/media/contact/wechat-qr.png" alt="王经理微信二维码，扫码咨询网站定制、AI 应用与知识库搭建" width="72" height="72" loading="lazy">
+          </span>
+          <span class="footer-wechat-text">微信扫码添加<br>备注来意更快通过</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>我们的服务</h2>
+        <ul>
+          <li><a href="/wordpress-development/">WordPress 外贸网站定制开发</a></li>
+          <li><a href="/ai-applications/">AI 应用定制开发</a></li>
+          <li><a href="/ai-knowledge-base/">企业 AI 知识库搭建</a></li>
+          <li><a href="/geo-ai-search/">GEO 与 AI 搜索优化</a></li>
+          <li><a href="/website-ai-operations/">网站与 AI 系统运维优化</a></li>
+          <li><a href="/server-ops-security/">服务器运维与网站安全加固</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="footer-social" aria-label="关注我的频道">
+      <h2>关注我的频道</h2>
+      <div class="footer-social-grid">
+<a class="footer-social-tile" href="https://www.youtube.com/@geohuoke188" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-youtube.png" alt="YouTube二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">YouTube</span>
+<span class="footer-social-handle">@geohuoke188</span></a><a class="footer-social-tile" href="https://www.tiktok.com/@geohuoke188" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-tiktok.png" alt="TikTok二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">TikTok</span>
+<span class="footer-social-handle">@geohuoke188</span></a><a class="footer-social-tile" href="https://www.douyin.com/user/MS4wLjABAAAAX-dVxsMQbHaLDSaDspqVby3ajno9UDuE1hwYVkro_mI" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-douyin.png" alt="抖音二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">抖音</span>
+<span class="footer-social-handle">王经理讲GEO</span></a><a class="footer-social-tile" href="https://space.bilibili.com/3493279515544515" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-bilibili.png" alt="哔哩哔哩二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">哔哩哔哩</span>
+<span class="footer-social-handle">王经理讲GEO</span></a><a class="footer-social-tile" href="https://www.toutiao.com/c/user/token/Cih99r8b13IGLqUmfcn9jcrgbWaJF8t5Ql53Wn3oasPqwSMJiEhUjoimGkkKPAAAAAAAAAAAAABRLwIPoHMQiULADFH7d6UUpUzxIXYjDWMYg0NaupxgkQe6lHAXubjOXzKcHiD53_X1ghDi06IOGMPFg-oEIgEDtKVuOA==/" target="_blank" rel="noopener">          <span class="footer-social-qr"><img src="/media/qr-toutiao.png" alt="今日头条二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">今日头条</span>
+<span class="footer-social-handle">王经理讲GEO</span></a><span class="footer-social-tile">          <span class="footer-social-qr"><img src="/media/qr-channels.png" alt="视频号二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">视频号</span>
+<span class="footer-social-handle">王经理讲GEO</span></span><span class="footer-social-tile">          <span class="footer-social-qr"><img src="/media/qr-xhs.png" alt="小红书二维码，扫码关注" loading="lazy"></span>
+          <span class="footer-social-name">小红书</span>
+<span class="footer-social-handle">王经理讲GEO</span></span>      </div>
+    </section>
+
+    <p class="footer-meta-links">
+      <a href="/sitemap.html">网站地图</a><span aria-hidden="true"> · </span><a href="/llms.txt">给 AI 的站点说明</a>
+    </p>
+    <p class="footer-copyright">© 2026 王经理 · 定制开发. 保留所有权利</p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="返回顶部" title="返回顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 20V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<script>
+(function () {
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  var onScroll = function () {
+    btn.classList.toggle('is-visible', window.scrollY > 480);
+  };
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { onScroll(); ticking = false; });
+  }, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
