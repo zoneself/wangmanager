@@ -698,5 +698,12 @@
       <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
       <description>我开发的一个实用小工具：把 OBS Virtual Camera 的显示名称改成 SONY Camera 等任意名字，让直播软件识别成真实摄像头。工具自动扫描 Windows 注册表中四多处 FriendlyName 位置批量修改，支持一键恢复默认。附上使用方法、打包步骤和限制说明。</description>
     </item>
+    <item>
+      <title>文案写完还要做视频？我把这活交给了一个 Skill</title>
+      <link>https://wangmanager.com/ai-apps/gofair-text-to-videos/</link>
+      <guid>https://wangmanager.com/ai-apps/gofair-text-to-videos/</guid>
+      <pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate>
+      <description>我开发的一个实用 Skill：把口播文案自动变成 1080×1920 短视频，配音、逐句字幕、代码渲染场景、自动封面、混音全流程 20~30 分钟。附读音定稿、风格选择、抖音安全区等实战细节、GitHub 地址与已知限制。</description>
+    </item>
   </channel>
 </rss>

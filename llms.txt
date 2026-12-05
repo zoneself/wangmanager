@@ -189,6 +189,7 @@ Author: 王经理 — 15 年程序员 · 定制开发服务商
 - [服务器配置不是越高越好](https://wangmanager.com/server-security/server-cost-optimization/): 服务器配置不是越高越好，普通外贸站2核4G通常够用。CPU长期低于10%就是浪费，为促销峰值买常态配置不值，可按量付费；但内存不能抠，不足会导致频繁swap拖慢网站。见过8核16G的机器CPU平均只用3%，降到2核4G速度没变、一年省五千多；也见过买1核1G省几十块，MySQL频繁swap拖慢网站。看一个月监控再决定。
 - [什么时候该升级配置，什么时候是心理作用](https://wangmanager.com/server-security/server-when-to-upgrade/): 站慢不等于该升级配置。先看CPU、内存、磁盘IO、带宽四项监控：资源长期吃紧是真需要升级；若资源有富余，多半是慢查询、图片未压缩、缺缓存或线路问题，优化程序比加配置管用。客户说站慢就准备加内存，我一看监控CPU内存都闲着，问题是一个没建索引的查询在扫几百万行，加索引后从几秒变几十毫秒。真要升级也得先做快照。
 - [我做了个 OBS 虚拟摄像头改名小工具](https://wangmanager.com/insights/obs-camera-renamer/): 我开发的一个实用小工具：把 OBS Virtual Camera 的显示名称改成 SONY Camera 等任意名字，让直播软件识别成真实摄像头。工具自动扫描 Windows 注册表中四多处 FriendlyName 位置批量修改，支持一键恢复默认。附上使用方法、打包步骤和限制说明。
+- [文案写完还要做视频？我把这活交给了一个 Skill](https://wangmanager.com/ai-apps/gofair-text-to-videos/): 我开发的一个实用 Skill：把口播文案自动变成 1080×1920 短视频，配音、逐句字幕、代码渲染场景、自动封面、混音全流程 20~30 分钟。附读音定稿、风格选择、抖音安全区等实战细节、GitHub 地址与已知限制。
 
 ## Collections
 
